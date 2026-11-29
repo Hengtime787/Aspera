@@ -48,6 +48,11 @@ fun Docs(innerPadding: Dp = 16.dp) {
                     .fillMaxWidth()
                     .padding(innerPadding),
             ) {
+
+                Spacer(
+                    modifier = Modifier.fillMaxWidth()
+                )
+
                 Text(
                     text = "Thanks for using Aspera!"
                 )

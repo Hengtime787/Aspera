@@ -20,8 +20,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
 
-@Composable
 /**User Interface page for Home*/
+@Composable
 fun Home(innerPadding: Dp = 3.dp) {
 
     var MyState by remember { mutableStateOf("") }
@@ -29,7 +29,7 @@ fun Home(innerPadding: Dp = 3.dp) {
     val name = "Matthew"
     val scope = rememberCoroutineScope()
 
-                     Column(
+    Column(
                         modifier = Modifier
                             .fillMaxSize()
                             .padding(innerPadding),
