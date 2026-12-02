@@ -7,4 +7,4 @@ dean = {
 
 def getzone(target):
   
-# That's some JSON shit right there. Key value pairs are wonderful. ❤️
+# That's some JSON stuff right there. Key value pairs are wonderful. ❤️

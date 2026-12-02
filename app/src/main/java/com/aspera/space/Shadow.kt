@@ -47,7 +47,7 @@ import android.hardware.camera2.CameraManager
 import android.hardware.camera2.CameraCharacteristics
 
 //region SECURITY
-// ai fucked it up so this is all me.
+// ai messed it up so this is all me.
 var Zhou: Boolean = false // will read at end then edecute if it equesls true. will be chatgned when verification is complete.
 // suspend function makes sure the app hangs on it and waits becfore checking auth.
 suspend fun AuthPrompt(activity: FragmentActivity): Boolean = suspendCancellableCoroutine { continuation ->

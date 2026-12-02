@@ -87,6 +87,8 @@ Thank you to all open source libraries listed below! I am not affiliated with an
 
 -- Crfsuite (https://github.com/chokkan/crfsuite/) == Used for argument extraction/slot filling (required for functions that need specificity, like weather, or a world clock).
 
+-- Nunito Sans (https://github.com/googlefonts/nunito/) == Used as a font... It looks pretty.
 
+-- Ubuntu Font (https://github.com/canonical/Ubuntu-Sans-fonts) == Used as another font... It looks pretty nice.
 
-############## LICENSE FILES LOCATED IN root/LISCENSES folder ###############
+############## THIRD PARTY LICENSE FILES LOCATED IN root/LICENSES folder ###############

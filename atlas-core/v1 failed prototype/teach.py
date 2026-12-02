@@ -2,7 +2,7 @@
 from sentence_transformers import SentenceTransformer # need pip install as well for this to work
 from training_data import TRAINING_DATA
 
-model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2") # FUCKING LOCKED AND LOADED
+model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2") # heckING LOCKED AND LOADED
 
 ENC = {}
 #adds to it in the loop

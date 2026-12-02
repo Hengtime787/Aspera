@@ -1,5 +1,6 @@
 package com.aspera.space
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -46,37 +47,16 @@ fun Settings(innerPadding: Dp = 16.dp) {
     val name = "Matthew"
     val scope = rememberCoroutineScope()
 
-    // NAVIGATION //
-    /*
-    var showAppearanceUI by remember { mutableStateOf(false) }
-    var showPersonalityUI by remember { mutableStateOf(false) }
-
-
-    if (showAppearanceUI) {
-        println("Opening Appearance subpage OF Settings")
-        SubPageOfSettings.Appearance(onBackClick = { showAppearanceUI = false })
-        BackHandler {
-            showAppearanceUI = false
-        }
-    }
-
-    else if (showPersonalityUI) {
-        println("Opening Personality subpage OF Settings")
-    }
-*/
-
     var currentScreen by remember { mutableStateOf("Settings") }
 
-    when (currentScreen) {// possible that must later change the back button logic.
+    when (currentScreen) {
 
         "Settings" -> {
             println("Opening normal Settings UI")
 
-           //region SettingsUI
-
             var EasierToRun by remember { mutableStateOf(false) }
 
-            Column(//realised i basically just need a div here, for the top app bar.
+            Column(
                 modifier = Modifier
                     .verticalScroll(rememberScrollState())
                     .fillMaxSize(),
@@ -122,7 +102,7 @@ fun Settings(innerPadding: Dp = 16.dp) {
                                 modifier = Modifier.weight(1f)
                             ) {
                                 Text(
-                                    text = "NTS: Make State Variable Navigation with one enum instead of else if and whens.",
+                                    text = "Permissions",
                                     style = MaterialTheme.typography.titleMedium,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
@@ -143,84 +123,113 @@ fun Settings(innerPadding: Dp = 16.dp) {
 
                     }
 
-
-// found to use state vars to store ui vals
-
-
                     Card(
                         modifier = Modifier
                             .padding(innerPadding)
                             .fillMaxWidth(),
-                        //makeonclickpls!
-                        onClick = { currentScreen = "Appearance" }
+                        onClick = { currentScreen = "Appearance" },
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainer
+                        )
                     ) {
-                        Text(
+                        Row(
                             modifier = Modifier
+                                .fillMaxWidth()
                                 .padding(innerPadding),
-                            text = "Style, UI, Colours, Fonts"
-                        )
-                        Icon(
-                            imageVector = Icons.Filled.Palette,
-                            contentDescription = "Appearance",
-                            modifier = Modifier
-                                .padding(innerPadding)
-                                .size(48.dp),
-                            tint = MaterialTheme.colorScheme.primary
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+                            Text(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .padding(innerPadding),
+                                text = "Style, UI, Colours, Fonts"
 
-                        )
+                            )
+                            Icon(
+                                imageVector = Icons.Filled.Palette,
+                                contentDescription = "Appearance",
+                                modifier = Modifier
+                                    .padding(innerPadding)
+                                    .size(48.dp),
+                                tint = MaterialTheme.colorScheme.primary
 
+                            )
+
+                        }
                     }
 
                     Card(
                         modifier = Modifier
                             .padding(innerPadding)
                             .fillMaxWidth(),
-                        //makeonclickpls!
-                        onClick = { currentScreen = "Personality" }
+                        onClick = { currentScreen = "Personality" },
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainer
+                        )
                     ) {
-                        Text(
+
+
+                        Row(
                             modifier = Modifier
+                                .fillMaxWidth()
                                 .padding(innerPadding),
-                            text = "Response, Tone, Voice"
-                        )
-                        Icon(
-                            imageVector = Icons.Filled.RecordVoiceOver,
-                            contentDescription = "Personality",
-                            modifier = Modifier
-                                .padding(innerPadding)
-                                .size(48.dp),
-                            tint = MaterialTheme.colorScheme.primary
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+// TODO: Fix Padding and Text Alignment Consistencies
+                            // TODO: Add Title instead of just words.
+                            Text(
+                                modifier = Modifier
+                                    .padding(innerPadding)
+                                    .weight(1f),
+                                text = "Response, Tone, Voice, Replacement"
+                            )
 
-                        )
+                            Icon(
+                                imageVector = Icons.Filled.RecordVoiceOver,
+                                contentDescription = "Personality",
+                                modifier = Modifier
+                                    .padding(innerPadding)
+                                    .size(48.dp),
+                                tint = MaterialTheme.colorScheme.primary
 
-
+                            )
+                        }
                     }
 
                 }
-            }
-           //endregion SettingsUI
 
         }
-
-        "Appearance" -> {
-            SubPageOfSettings.Appearance(onBackClick = { currentScreen = "Settings" })
-            println("currentScreen = $currentScreen")
-        }
-
-        "Personality" -> {
-            SubPageOfSettings.Personality(onBackClick = { currentScreen = "Settings" })
-            println("currentScreen = $currentScreen")
-        }
-
 
     }
+
+    "Appearance" -> {
+        SubPageOfSettings.Appearance(onBackClick = { currentScreen = "Settings" })
+        println("currentScreen = $currentScreen")
+        BackHandler {
+            currentScreen = "Settings"
+        }
+    }
+
+    "Personality" -> {
+        SubPageOfSettings.Personality(onBackClick = { currentScreen = "Settings" })
+        println("currentScreen = $currentScreen")
+
+        BackHandler {
+            currentScreen = "Settings"
+        }
+    }
+
+}
 }
 
-// I think this is good structure on my part?
-object SubPageOfSettings {// I might not need the SubPageOf part tho...
+object SubPageOfSettings {
     /**Settings UI Subpage for Settings related to Appearance or UI customisation*/
     @Composable
     fun Appearance(innerPadding: Dp = 16.dp, onBackClick: () -> Unit ) {
+
+
         Column(
             verticalArrangement = Arrangement.Top,
             modifier = Modifier
@@ -231,21 +240,41 @@ object SubPageOfSettings {// I might not need the SubPageOf part tho...
 
             BackButtonEquippedTopBar("Appearance", stateVariableChange = onBackClick)
 
-            Card() {
-                Text("Theme Mode")
-                //dropdown
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                )
+            ) {
+                Text(
+                    modifier = Modifier
+                        .padding(innerPadding),
+                    text = "Theme Mode"
+                )
             }
-            Card() {
-               // Switch(onCheckedChange = )
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                )
+            ) {
             }
-            Card() {}
-            Card() {}
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                )
+            ) {}
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                )
+            ) {}
         }
 
     }
-    /**Settings UI Subpage for Settings relating to Aspera's personality and preferences*/
+   /**Settings UI Subpage for Settings relating to Aspera's Response, Personality, and preferences.*/
     @Composable
     fun Personality(innerPadding: Dp = 16.dp, onBackClick: () -> Unit ) {
+
+
         Column(
             verticalArrangement = Arrangement.Top,
             modifier = Modifier
@@ -256,18 +285,35 @@ object SubPageOfSettings {// I might not need the SubPageOf part tho...
 
             BackButtonEquippedTopBar("Personality", stateVariableChange = onBackClick)
 
-            Card() {
-                Text("Voice Type")
-                //dropdown
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                )
+            ) {
+                Text(
+                    modifier = Modifier
+                        .padding(innerPadding),
+                    text = "Theme Mode"
+                )
             }
-            Card() {
-                // Switch(onCheckedChange = )
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                )
+            ) {
             }
-            Card() {}
-            Card() {}
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                )
+            ) {}
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                )
+            ) {}
         }
 
     }
+
 }
-
-

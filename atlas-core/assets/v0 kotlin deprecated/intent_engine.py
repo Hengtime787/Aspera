@@ -1,4 +1,4 @@
-#All fucking aboard
+#All fricking aboard
 
 from intent_model import MODEL
 
@@ -92,7 +92,7 @@ COMMANDS = {
 
 "BLACKOUT": {}
 
-#function for resolving or understanding what the fuck that senile human is saying.
+#function for resolving or understanding what the heck that senile human is saying.
 
 #NTIM = Not Implemented
 
@@ -107,7 +107,7 @@ def resolve(request):
 
 # it will stay as an attribute in allabs() that require it just in case.
 
-# hey and instead of these shitty if checks below then just do
+# hey and instead of these stuffty if checks below then just do
 
 # if confirmation_level == MAX:
 

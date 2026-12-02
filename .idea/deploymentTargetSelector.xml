@@ -19,10 +19,10 @@
       </SelectionState>
       <SelectionState runConfigName="app">
         <option name="selectionMode" value="DROPDOWN" />
-        <DropdownSelection timestamp="2026-11-27T06:29:52.779749916Z">
+        <DropdownSelection timestamp="2026-11-30T03:39:23.735702087Z">
           <Target type="DEFAULT_BOOT">
             <handle>
-              <DeviceId pluginId="LocalEmulator" identifier="path=/home/Matthew/.android/avd/Pixel_3a_XL.avd" />
+              <DeviceId pluginId="Wireless" identifier="serviceName=adb-R5CRA1XBJST-bUeHGX" />
             </handle>
           </Target>
         </DropdownSelection>

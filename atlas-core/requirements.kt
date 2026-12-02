@@ -4,7 +4,7 @@ possibly add gesture in app to be able toactivatr atlas with a horizontal swipe 
 
 Android Service runs battery efficient and reacts to wake word
 Perks up and activates python
-python does its thing and if needed sends shit to android serice like MEDIA_PAUSE 
+python does its thing and if needed sends stuff to android serice like MEDIA_PAUSE 
 Android srbice controlls media from that with deeper integration than python. S r vices thet need to so that are :
 media playback + music playlist playing
 music recognition

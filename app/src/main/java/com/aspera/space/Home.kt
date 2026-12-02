@@ -3,6 +3,7 @@ package com.aspera.space
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.OutlinedTextField
@@ -16,8 +17,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.aspera.space.ui.TopBar
 
 
 /**User Interface page for Home*/
@@ -30,35 +33,51 @@ fun Home(innerPadding: Dp = 3.dp) {
     val scope = rememberCoroutineScope()
 
     Column(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(innerPadding),
-                        verticalArrangement = Arrangement.Center,
-                        horizontalAlignment = Alignment.CenterHorizontally
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(innerPadding),
+        verticalArrangement = Arrangement.Top,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
 
-                    ) {
-                        ElevatedButton(onClick = {
-                            scope.launch {
-                                Nashville = Fly(MyState)
-                            }
-                        }) {
-                            Text(Nashville)
-                        }
-                        //WayLessSad()
-                        OutlinedTextField(
-                            value = MyState,
-                            onValueChange = { London -> MyState = London },
-                            label = {
-                                Text("$name@Aspera_Interface")
-                            }
 
-                        )
+        TopBar("Home")
 
-                        //StateTwin()
 
-                        // calling it inline ish kinda equivalent now
-                    }
 
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .weight(1f),
+            verticalArrangement = Arrangement.Top,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+
+
+            OutlinedTextField(
+                value = MyState,
+                onValueChange = { London -> MyState = London },
+                label = {
+                    Text("$name@Aspera_Interface")
+                }
+
+            )
+
+            ElevatedButton(onClick = {
+                scope.launch {
+                    Nashville = Fly(MyState)
+                }
+            }) {
+                Text(Nashville)
+            }
+            //WayLessSad()
+
+
+            //StateTwin()
+
+            // calling it inline ish kinda equivalent now
+        }
+    }
 
                     /*
                     Greeting(

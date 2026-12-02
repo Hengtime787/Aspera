@@ -3,7 +3,7 @@
 
 # THIS FILE SPECIFRICALLY WAS CREATED BY AI, NOT BY ME. USING MY TRAINING DATA, AT THE TOP, THE FUNCTION NEAR THE BOTTOM WAS CREATED BY AI, NOT BY ME, TO SAVE TIME. IT ESSENTIALLY CONVERTS THIS FROM ONE FORMAT TO ANOTHER
 
-# again this ones started by ai jus thr examples and ibdid other shit
+# again this ones started by ai jus thr examples and ibdid other stuff
 TRAINING_DATA = {
     #  ""after this make python program ti just list it out more humanly for people.
     
@@ -65,7 +65,7 @@ TRAINING_DATA = {
 
 #### Device Control -- General ####
 #here in out no ai well and rhe headung was me too.
-#for thi ls permission sare privwvoy tijna ve 23i4e wnd lick wcreen shit as well.
+#for thi ls permission sare privwvoy tijna ve 23i4e wnd lick wcreen stuff as well.
 
 "BLUETOOTH_ON": [
     "turn on bluetooth",

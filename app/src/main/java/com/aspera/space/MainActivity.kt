@@ -1,4 +1,3 @@
-// Note: Fuck conventions. My thoughts are messy, so my code is messy but in a beautiful way. //
 package com.aspera.space
 
 import android.os.Bundle
