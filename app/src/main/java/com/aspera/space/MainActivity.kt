@@ -36,8 +36,8 @@ class MainActivity : FragmentActivity() {
         AppContext.get = applicationContext
         AppContext.currentActivity = this
 
-        Mask.setup(applicationContext, "asperav6.model")
-        ParkOnboarding.wasCompleted(this)
+        Mask.setup(applicationContext, "weather_AsperaInt.model")
+        Park.Onboarding.wasCompleted(this)
         Adrenaline.setup(this)
 
        enableEdgeToEdge()

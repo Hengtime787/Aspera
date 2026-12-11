@@ -1,6 +1,7 @@
 package com.aspera.space
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -32,6 +33,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.RecordVoiceOver
+import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.ui.Alignment
@@ -49,7 +51,14 @@ fun Settings(innerPadding: Dp = 16.dp) {
 
     var currentScreen by remember { mutableStateOf("Settings") }
 
-    when (currentScreen) {
+
+    AnimatedContent(
+        targetState = currentScreen
+    ) { targetState ->
+        //thanks youtube android developers!
+        //replaced currentscreen with targetstate to
+        //make it actually animate hopefully.
+    when (targetState) {
 
         "Settings" -> {
             println("Opening normal Settings UI")
@@ -198,11 +207,51 @@ fun Settings(innerPadding: Dp = 16.dp) {
                         }
                     }
 
+
+                    Card(
+                        modifier = Modifier
+                            .padding(innerPadding)
+                            .fillMaxWidth(),
+                        onClick = { currentScreen = "Logcat" },
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainer
+                        )
+                    ) {
+
+
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(innerPadding),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+// TODO: Fix Padding and Text Alignment Consistencies
+                            // TODO: Add Title instead of just words.
+                            Text(
+                                modifier = Modifier
+                                    .padding(innerPadding)
+                                    .weight(1f),
+                                text = "Logcat Application Logs"
+                            )
+
+                            Icon(
+                                imageVector = Icons.Filled.Terminal,
+                                contentDescription = "Logs",
+                                modifier = Modifier
+                                    .padding(innerPadding)
+                                    .size(48.dp),
+                                tint = MaterialTheme.colorScheme.primary
+
+                            )
+
+                        }
+
+                    }
+
                 }
-
+            }
         }
-
-    }
 
     "Appearance" -> {
         SubPageOfSettings.Appearance(onBackClick = { currentScreen = "Settings" })
@@ -221,6 +270,16 @@ fun Settings(innerPadding: Dp = 16.dp) {
         }
     }
 
+    "Logcat" -> {
+        SubPageOfSettings.Logcat(onBackClick = {currentScreen = "Settings"})
+        println("currentScreen = $currentScreen")
+
+        BackHandler {
+            currentScreen = "Settings"
+        }
+    }
+
+}
 }
 }
 
@@ -293,7 +352,7 @@ object SubPageOfSettings {
                 Text(
                     modifier = Modifier
                         .padding(innerPadding),
-                    text = "Theme Mode"
+                    text = "Personality Mode"
                 )
             }
             Card(
@@ -315,5 +374,65 @@ object SubPageOfSettings {
         }
 
     }
+
+    /**Settings UI Subpage for High Level Logs similar to Logcat, but in app. This is limited by system permissions, and is not a true log system.*/
+    @Composable
+    fun Logcat(innerPadding: Dp = 16.dp, onBackClick: () -> Unit) {
+            // simple. prob gonna have to change in the future.
+        val processLogsOut: Process = Runtime.getRuntime().exec(
+            arrayOf("logcat", "-d", "-t", "100")
+        )
+// turns the log process into a string so it can be listed
+        // also is not state updating, so it doesn't reflect real time. Only updates when Logcat() is called.
+        val logOut: String = processLogsOut.inputStream
+
+            .bufferedReader()
+            .use {
+                reader ->
+                reader.readLines().reversed().joinToString("\n")
+            }
+
+        Column(
+            verticalArrangement = Arrangement.Top,
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(innerPadding),
+        ) {
+
+            BackButtonEquippedTopBar("High Level Logs", stateVariableChange = onBackClick)
+
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                )
+            ) {
+                Text(
+                    modifier = Modifier
+                        .padding(innerPadding),
+                    text = logOut
+                )
+            }
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                )
+            ) {
+            }
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                )
+            ) {}
+            Card(
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceContainer
+                )
+            ) {}
+        }
+
+
+    }
+
 
 }

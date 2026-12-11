@@ -52,13 +52,14 @@ fun License(innerPadding: Dp = 16.dp) {
             horizontalAlignment = Alignment.CenterHorizontally
 
         ) {
-
+// commenting out the card for testing. maybe it looksb etter in Docs.kt?
+            /*
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(innerPadding),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
-            ) {
+            ) {*/
                 Text(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -120,12 +121,12 @@ fun License(innerPadding: Dp = 16.dp) {
 
             ) {
 
-                Card(
+                /*Card(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(innerPadding),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
-                ) {
+                ) {*/
                     Text(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -175,5 +176,5 @@ fun License(innerPadding: Dp = 16.dp) {
 
             }
         }
-    }
-}
+    // im keeping this nvm}
+/*} removed for testing card see above.*/

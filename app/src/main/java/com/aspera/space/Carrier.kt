@@ -27,18 +27,18 @@ intent_engine.kt #/#* take in Resolve()
 
 // THIS FOR GLOBAL VAR, ADDED ON 11/14/2026 TO USE FOR _requires arg Ships //
 
-var insaneintherainmusic = ""
+var insaneintherain = ""
 
 
 // GET LIBRARY ENTRY //
 
-fun Launch(hook: String): Ships {
+fun Launch(hook: String): Ships? {
 
     val frigate = Fleet[hook]
     if (frigate == null) {
         println("ERROR 1")
-        println("Hook not found ")
-        throw IllegalStateException("Hook not found ")
+        println("Hook not found")
+        // added the ? to allow null throw IllegalStateException("Hook not found ")
     }
     return(frigate)
 }
@@ -121,13 +121,13 @@ suspend fun Fly(request: String): String /* <------- ^^^ REMOVE IN FINAL THIS ON
         "Placeholder for stt input"// do a .strip AND a .lower to that as well (for keyword only!)*/
     // hook = Resolve(request) //This is the real final intent
 
-    insaneintherainmusic = request
+    insaneintherain = request
 
     val hook = Resolve(request)// also no need lowercase fastText is fire
 
     println(hook)
 
-    val pallet = Launch(hook)
+    val pallet = Launch(hook) ?: return "ERROR 1 Hook not found"
 
     /*%^65*/ println(pallet)
 

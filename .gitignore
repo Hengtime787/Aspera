@@ -21,7 +21,8 @@ atlas-core/model\ training/**/*.bin
 atlas-core/model\ training/**/*.ftz
 atlas-core/model\ training/**/*.vec
 atlas-core/model\ training/**/intents.txt
-
+atlas-core/model\ training/crfsuite/*.txt
+atlas-core/model\ training/crfsuite/*.model
 
 # Model files packaged in app assets
 app/src/main/assets/*.bin

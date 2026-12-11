@@ -1,10 +1,15 @@
 package com.aspera.space
 
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -33,10 +38,6 @@ fun Docs(innerPadding: Dp = 16.dp) {
 
     var licenseOn by remember { mutableStateOf(false) }
 
-    if (licenseOn) {
-        License(innerPadding = innerPadding)
-    } else {
-
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -47,39 +48,48 @@ fun Docs(innerPadding: Dp = 16.dp) {
         ) {
 
 
-                TopBar("Documentation")
-            }
+            TopBar("Documentation")
+        }
 
-            Card(
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+
+                .padding(innerPadding),
+
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
+        ) {
+
+            Spacer(
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Text(
+                modifier = Modifier.padding(innerPadding),
+                text = "Thanks for using Aspera!"
+            )
+
+            Spacer(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(innerPadding),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
-            ) {
-
-                Spacer(
-                    modifier = Modifier.fillMaxWidth()
-                )
-
-                Text(
-                    modifier = Modifier.padding(innerPadding),
-                    text = "Thanks for using Aspera!"
-                )
-
-                Spacer(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(innerPadding),
-                )
+            )
 
                 ElevatedButton(onClick = {
-                    licenseOn = true
-
-                }
+                    licenseOn = !licenseOn
+// toggle it
+                },
+                    modifier = Modifier.animateContentSize(
+                        animationSpec= spring(
+                            dampingRatio = Spring.DampingRatioMediumBouncy,
+                            stiffness = Spring.StiffnessLow
+                        )
+                    )
                 ) {
 
-                    Text("Open Source Licenses")
+                    if (licenseOn) License()
 
+                    else Text("Open Source Licenses")
                 }
 
 
@@ -98,5 +108,4 @@ fun Docs(innerPadding: Dp = 16.dp) {
 
      */
         }
-    }
 

@@ -441,11 +441,26 @@ inline fun Context.flashlightCTL(argument: String) {
 
 //endregion LIGHT
 
-
 // WEATHER //
 /**IN PROGRESS Weather API Connecter. Gets weather api. SYSARGUMENTS: weather_type, location, time.*/
-inline fun Context.Autumn(weather_type: String, location: String, time: String) {
+inline fun Context.Autumn() {
 
-    println("I wonder what the $weather_type in $location will be at like $time today!")
+    val (tokens, labels) = Mask()
 
-}
+        val zipPairs = if (tokens.size == labels.size) tokens.zip(labels) else emptyList()
+
+        val kMSO = zipPairs.filter { (_, l) -> l.contains("LOC") }.map { it.first }.joinToString(" ")
+        val extractedTime = zipPairs.filter { (_, l) -> l.contains("TIME") }.map { it.first }.joinToString(" ")
+        val precip = zipPairs.filter { (_, l) -> l.contains("PRECIP") }.map { it.first }.joinToString(" ")
+        val wind = zipPairs.filter { (_, l) -> l.contains("WIND") }.map { it.first }.joinToString(" ")
+        val temp = zipPairs.filter { (_, l) -> l.contains("TEMP") }.map { it.first }.joinToString(" ")
+        val sky = zipPairs.filter { (_, l) -> l.contains("SKY") }.map { it.first }.joinToString(" ")
+        val alert = zipPairs.filter { (_, l) -> l.contains("ALERT") }.map { it.first }.joinToString(" ")
+
+        val weatherType = precip.ifEmpty { sky.ifEmpty { temp.ifEmpty { wind.ifEmpty { alert.ifEmpty { "weather" } } } } }
+        val finalLoc = kMSO.ifEmpty { "current location" }
+        val finalTime = extractedTime.ifEmpty { "now" }
+
+        println("Weather == $weatherType Time == $finalTime Location == $finalLoc")
+
+    }

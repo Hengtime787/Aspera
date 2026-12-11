@@ -21,7 +21,16 @@ object Mask {
 
     private var modelFilePath: String? = null
 
-    fun setup(context: Context, modelFileName: String = "asperav6.model") {
+    // Exact tokenizer regex matching Python Training_File_Creator.py and C++ Mask.cpp
+    private val TOKEN_RE = Regex(
+        """\d{1,2}:\d{2}(?:\s*[ap]\.?m\.?)?|-?\d+(?:\.\d+)?°[FCfc]?|-?\d+(?:\.\d+)?%|\d+(?:\.\d+)?-\d+(?:\.\d+)?|-?\d+(?:,\d{3})*(?:\.\d+)?|[A-Za-z]+(?:['’][A-Za-z]+)+|[A-Za-z]+|[^\sA-Za-z0-9]"""
+    )
+
+    fun tokenize(text: String): List<String> {
+        return TOKEN_RE.findAll(text).map { it.value }.toList()
+    }
+
+    fun setup(context: Context, modelFileName: String = "weather_AsperaInt.model") {
         val start = SystemClock.elapsedRealtimeNanos()
         try {
             val file = File(context.filesDir, modelFileName)
@@ -34,6 +43,7 @@ object Mask {
                 Log.d("MaskTiming", "CRF Model extracted in ${(SystemClock.elapsedRealtimeNanos() - start) / 1_000_000} ms.")
             }
             modelFilePath = file.absolutePath
+            Ignite(file.absolutePath)
         } catch (e: Exception) {
             Log.e("Mask", "Setup failed", e)
         }
@@ -52,9 +62,7 @@ object Mask {
         val result = Resolve(input)
         Log.d("MaskTiming", "CRF Resolve: ${(SystemClock.elapsedRealtimeNanos() - start) / 1_000_000} ms")
 
-        // Optional: Call Purge() if you want to free model memory immediately
-        // Purge()
-        println(result) // stupid ai didn't think to do this.
+        println(result)
         return result
     }
 }

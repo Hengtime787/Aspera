@@ -1,5 +1,6 @@
 package com.aspera.space.ui
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -80,10 +81,15 @@ fun NavigationBarExample(modifier: Modifier = Modifier) {
                 .padding(contentPadding),
             contentAlignment = Alignment.Center
         ) {
+           // I LOVE Animated Content!!!
+            AnimatedContent(
+               targetState = selectedIndex
+            ) { selectedIndex ->
             when (destinations[selectedIndex]) {
                 Destination.HOME -> Home()
                 Destination.SETTINGS -> Settings()
                 Destination.DOCS -> Docs()
+            }
             }
         }
     }
