@@ -34,12 +34,20 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.Terminal
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalContext
+import com.aspera.space.Park.UI
 import com.aspera.space.ui.TopBar
 import com.aspera.space.ui.BackButtonEquippedTopBar
-
+import kotlinx.coroutines.launch
 
 /**Page with subpage functions for Settings. Actual UI is in SettingsUI()*/
 @OptIn(ExperimentalMaterial3Api::class)
@@ -285,9 +293,15 @@ fun Settings(innerPadding: Dp = 16.dp) {
 
 object SubPageOfSettings {
     /**Settings UI Subpage for Settings related to Appearance or UI customisation*/
+    @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     fun Appearance(innerPadding: Dp = 16.dp, onBackClick: () -> Unit ) {
 
+        val coroutineScope = rememberCoroutineScope()
+        val context = LocalContext.current
+
+        val userPrefs by Park.flowGetUserUIPrefs(context).collectAsState(
+            initial = UI.UserPrefs(UI.ThemeMode.AUTO))
 
         Column(
             verticalArrangement = Arrangement.Top,
@@ -304,11 +318,42 @@ object SubPageOfSettings {
                     containerColor = MaterialTheme.colorScheme.surfaceContainer
                 )
             ) {
-                Text(
-                    modifier = Modifier
-                        .padding(innerPadding),
-                    text = "Theme Mode"
-                )
+
+                var firstDropDown by remember {mutableStateOf(false)}
+
+                ExposedDropdownMenuBox(
+                    expanded = firstDropDown,
+                    onExpandedChange = {firstDropDown = it}
+                ) {
+
+                    OutlinedTextField(
+                        value = userPrefs.themeMode.name,
+                        onValueChange = {},
+                        readOnly = true,
+                        label = {Text("Theme Mode")},
+                        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(
+                            expanded = firstDropDown
+                        )
+                        },
+                        modifier = Modifier
+                            .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled = true)
+                            .fillMaxWidth(),
+                    )
+
+                    Park.UI.ThemeMode.values().forEach { mode ->
+                    DropdownMenuItem(
+                        text = {(mode.name)},
+                        onClick = {
+                            firstDropDown = false
+                            coroutineScope.launch {
+                                Park.storePref(context, PrefKeys.THEME_MODE, mode.name)
+                            }
+                        }
+                    )
+
+                   }
+                }
+
             }
             Card(
                 colors = CardDefaults.cardColors(
@@ -316,16 +361,6 @@ object SubPageOfSettings {
                 )
             ) {
             }
-            Card(
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer
-                )
-            ) {}
-            Card(
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer
-                )
-            ) {}
         }
 
     }

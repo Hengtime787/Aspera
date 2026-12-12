@@ -26,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.aspera.space.ui.Numb
@@ -92,8 +93,27 @@ fun Docs(innerPadding: Dp = 16.dp) {
                     else Text("Open Source Licenses")
                 }
 
+            Spacer(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(innerPadding),
+            )
 
-                //StateTwin()
+            val uRIHandle = LocalUriHandler.current
+            ElevatedButton(onClick = {
+                    uRIHandle.openUri("https://matthew.heng.org/asppera")
+            },
+                modifier = Modifier.animateContentSize(
+                    animationSpec= spring(
+                        dampingRatio = Spring.DampingRatioMediumBouncy,
+                        stiffness = Spring.StiffnessLow
+                    )
+                )
+            ) {
+                    Text("Privacy Policy")
+                }
+
+            //StateTwin()
 
                 // calling it inline ish kinda equivalent now
             }
