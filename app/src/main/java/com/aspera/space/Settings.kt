@@ -3,6 +3,7 @@ package com.aspera.space
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -33,8 +34,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.RecordVoiceOver
+import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material.icons.filled.Terminal
+import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ElevatedButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -45,8 +49,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalContext
 import com.aspera.space.Park.UI
-import com.aspera.space.ui.TopBar
-import com.aspera.space.ui.BackButtonEquippedTopBar
+import com.aspera.space.ui.components.TopBar
+import com.aspera.space.ui.components.BackButtonEquippedTopBar
 import kotlinx.coroutines.launch
 
 /**Page with subpage functions for Settings. Actual UI is in SettingsUI()*/
@@ -257,6 +261,48 @@ fun Settings(innerPadding: Dp = 16.dp) {
 
                     }
 
+
+                    Card(
+                        modifier = Modifier
+                            .padding(innerPadding)
+                            .fillMaxWidth(),
+                        onClick = { currentScreen = "Export" },
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainer
+                        )
+                    ) {
+
+
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(innerPadding),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+// TODO: Fix Padding and Text Alignment Consistencies
+                            // TODO: Add Title instead of just words.
+                            Text(
+                                modifier = Modifier
+                                    .padding(innerPadding)
+                                    .weight(1f),
+                                text = "Manage stored data"
+                            )
+
+                            Icon(
+                                imageVector = Icons.Outlined.Storage,
+                                contentDescription = "Storage",
+                                modifier = Modifier
+                                    .padding(innerPadding)
+                                    .size(48.dp),
+                                tint = MaterialTheme.colorScheme.primary
+
+                            )
+
+                        }
+
+                    }
+
                 }
             }
         }
@@ -287,6 +333,14 @@ fun Settings(innerPadding: Dp = 16.dp) {
         }
     }
 
+    "Export" -> {
+        SubPageOfSettings.Export(onBackClick = {currentScreen = "Settings"})
+        println("currentScreen = $currentScreen")
+
+        BackHandler {
+            currentScreen = "Settings"
+        }
+    }
 }
 }
 }
@@ -319,40 +373,27 @@ object SubPageOfSettings {
                 )
             ) {
 
-                var firstDropDown by remember {mutableStateOf(false)}
+                var firstDropDownEX by remember {mutableStateOf(false)}
 
-                ExposedDropdownMenuBox(
-                    expanded = firstDropDown,
-                    onExpandedChange = {firstDropDown = it}
-                ) {
-
-                    OutlinedTextField(
-                        value = userPrefs.themeMode.name,
-                        onValueChange = {},
-                        readOnly = true,
-                        label = {Text("Theme Mode")},
-                        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(
-                            expanded = firstDropDown
+                Box {
+                    Card(
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainer
                         )
-                        },
-                        modifier = Modifier
-                            .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled = true)
-                            .fillMaxWidth(),
-                    )
+                    ) {
 
-                    Park.UI.ThemeMode.values().forEach { mode ->
-                    DropdownMenuItem(
-                        text = {(mode.name)},
-                        onClick = {
-                            firstDropDown = false
-                            coroutineScope.launch {
-                                Park.storePref(context, PrefKeys.THEME_MODE, mode.name)
-                            }
+                        Text("Theme mode")
+
+                        ElevatedButton(
+                            modifier = Modifier.padding(innerPadding),
+                            onClick = { firstDropDownEX = true }
+
+                        ) {
+                           // Text()
                         }
-                    )
-
-                   }
+                    }
                 }
+
 
             }
             Card(
@@ -469,5 +510,12 @@ object SubPageOfSettings {
 
     }
 
+    /**Settings UI Subpage for Exporting/Importing data, preferences, and settings from previous iterations of the app. WIP*/
+    @Composable
+    fun Export(innerPadding: Dp = 16.dp, onBackClick: () -> Unit) {
+
+        BackButtonEquippedTopBar("Import/Export", stateVariableChange = onBackClick)
+
+    }
 
 }

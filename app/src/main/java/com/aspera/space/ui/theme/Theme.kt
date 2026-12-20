@@ -18,31 +18,31 @@ private val DarkColorScheme = darkColorScheme(
     primaryContainer = Color(0xFF243B53),
     secondary = SoftBlueSecondaryDark,
     secondaryContainer = Color(0xFF334E68),
-    tertiary = SoftBlueTertiaryDark,
+    tertiary = SoftPeachTertiaryDark,
     background = Color(0xFF101418),
     surface = Color(0xFF101418),
     surfaceContainer = Color(0xFF1A2026),
-    surfaceContainerLow = Color(0xFF14191F),
+    surfaceContainerLow = Color(0xFF22394D),
     surfaceContainerHigh = Color(0xFF222831),
-    surfaceVariant = Color(0xFF1A2026), // Force surfaceVariant to match surfaceContainer (0% purple)
-    onSurfaceVariant = Color(0xFF94A3B8)
+    surfaceVariant = Color(0xFF1A2026),
+    onSurfaceVariant = Color(0xFFBCD9EE)
 )
 
 private val LightColorScheme = lightColorScheme(
     primary = SoftBluePrimary,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFD6E3F8), // Clean soft blue container
+    primaryContainer = Color(0xFFD6E3F8),
     secondary = SoftBlueSecondary,
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFFD9E2EC), // Clean neutral blue-grey container
-    tertiary = SoftBlueTertiary,
-    background = Color(0xFFF8F9FA), // Clean neutral off-white (0% purple tint)
+    secondaryContainer = Color(0xFFD9E2EC),
+    tertiary = SoftPeachTertiary,
+    background = Color(0xFFF8F9FA),
     surface = Color(0xFFF8F9FA),
-    surfaceContainer = Color(0xFFEEF2F6), // Clean cool neutral surface for navigation bar & cards
-    surfaceContainerLow = Color(0xFFF4F6F9),
+    surfaceContainer = Color(0xFFEEF2F6),
+    surfaceContainerLow = Color(0xFFB1D9FF),
     surfaceContainerHigh = Color(0xFFE8ECEF),
-    surfaceVariant = Color(0xFFEEF2F6), // Force surfaceVariant to match surfaceContainer (0% purple)
-    onSurfaceVariant = Color(0xFF334155)
+    surfaceVariant = Color(0xFFEEF2F6),
+    onSurfaceVariant = Color(0xFF18262C)
 )
 
 @Composable

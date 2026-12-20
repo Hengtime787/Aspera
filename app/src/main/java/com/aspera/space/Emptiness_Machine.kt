@@ -27,7 +27,14 @@ import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.Composable
+import androidx.lifecycle.lifecycleScope
+/*
 @Composable
+
 fun OnboardingActivity(onFinished: () -> Unit) {
+    lifecycleScope.launch {
+        Park.storePref(applicationContext, PrefKeys.ONBOARDING_DONE, true)
+    }
 }
 
+*/

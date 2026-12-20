@@ -26,7 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
-import com.aspera.space.ui.NavigationBarExample
+import com.aspera.space.ui.components.NavBar
 import com.aspera.space.ui.theme.AsperaTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -49,7 +49,7 @@ class MainActivity : FragmentActivity() {
 
                Home(/*inner padding default is 3*/)
 
-               NavigationBarExample()
+               NavBar()
            }
        }
 

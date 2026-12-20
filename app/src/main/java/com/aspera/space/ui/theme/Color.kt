@@ -2,11 +2,16 @@ package com.aspera.space.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Soft, desaturated blue palette (calm & professional with high readability)
-val SoftBluePrimary = Color(0xFF2B4C7E)      // Deep, professional slate/navy blue (high readability)
-val SoftBlueSecondary = Color(0xFF4A607A)    // Muted blue-grey
-val SoftBlueTertiary = Color(0xFF6A5B8A)     // Soft muted accent
+val SoftBluePrimary = Color(0xFF2B4C7E)
+val SoftBlueSecondary = Color(0xFF4A607A)
+val SoftBlueTertiary = Color(0xFF6A5B8A)
 
-val SoftBluePrimaryDark = Color(0xFF90CAF9)  // Bright, readable light blue for dark mode
+val SoftPeachTertiary = Color(0xFF8F6852)
+
+
+val SoftBluePrimaryDark = Color(0xFF90CAF9)
 val SoftBlueSecondaryDark = Color(0xFFB0C4DE)
-val SoftBlueTertiaryDark = Color(0xFFD4C5F0)
+
+//val SoftBlueTertiaryDark = Color(0xFFD4C5F0) // wasn't very blue at all???
+
+val SoftPeachTertiaryDark = Color(0xFFDCB597)

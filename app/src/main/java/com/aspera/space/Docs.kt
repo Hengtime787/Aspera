@@ -1,16 +1,19 @@
 package com.aspera.space
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedButton
@@ -26,11 +29,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.aspera.space.ui.Numb
-import com.aspera.space.ui.TopBar
+import com.aspera.space.ui.components.TopBar
 
 
 /**User Interface page for Documentation*/
@@ -80,15 +83,34 @@ fun Docs(innerPadding: Dp = 16.dp) {
                     licenseOn = !licenseOn
 // toggle it
                 },
-                    modifier = Modifier.animateContentSize(
+
+                    modifier = Modifier
+                        .animateContentSize(
                         animationSpec= spring(
                             dampingRatio = Spring.DampingRatioMediumBouncy,
                             stiffness = Spring.StiffnessLow
                         )
                     )
+                        .padding(if (licenseOn) 0.dp else innerPadding),
+
+
+                    //makes the padding much smaller when licenseOn
+                    contentPadding = if (licenseOn) PaddingValues(2.dp) else ButtonDefaults.ContentPadding,
+
+
+                    shape = if (licenseOn) RectangleShape else ButtonDefaults.elevatedShape
+                    // Makes it rectangular when License() is there.
                 ) {
 
-                    if (licenseOn) License()
+                    if (licenseOn) {
+
+                        License()
+
+                        BackHandler {
+                            licenseOn = false
+                        }
+
+                    }
 
                     else Text("Open Source Licenses")
                 }
@@ -101,6 +123,7 @@ fun Docs(innerPadding: Dp = 16.dp) {
 
             val uRIHandle = LocalUriHandler.current
             ElevatedButton(onClick = {
+                // NOTE: link "https://matthew.heng.org/asppera" is not a typo
                     uRIHandle.openUri("https://matthew.heng.org/asppera")
             },
                 modifier = Modifier.animateContentSize(
@@ -109,6 +132,7 @@ fun Docs(innerPadding: Dp = 16.dp) {
                         stiffness = Spring.StiffnessLow
                     )
                 )
+                    .padding(innerPadding),
             ) {
                     Text("Privacy Policy")
                 }
