@@ -1,96 +1,43 @@
-------------------------------------- IMPORTANT ----------------------------------------\
+<img src="app/src/main/res/drawable/astra.png" alt="Aspera_Logo" width="25%">
 
-If you wish to fork or use Aspera, I do kindly ask that you do not use artificial intelligence to substantially rewrite it, or pass any code off as your own. As I have no way of enforcing this past the legal GPL license that is automatically in effect when you use my project, please do try to be honest, and notify me of any projects regarding the use of my code. Thanks!
+# Aspera
 
+**A fast, AI-Free local digital assistant for KMP**
 
+| Release |
+| :--- |
+| <a href="https://github.com/Hengtime787/Aspera/releases/latest"><span style="color: #9BE1E9">*v0.1.0-prealpha*</span></a> |
 
----------- Aspera -- Voice Assistant -------------\
+![Android Studio Badge](https://img.shields.io/badge/Android%20Studio-3DDC84?logo=androidstudio&logoColor=fff&style=for-the-badge)
+![Kotlin Badge](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=fff&style=for-the-badge)
+![GPLv3 Badge](https://img.shields.io/badge/GPLv3-BD0000?logo=gplv3&logoColor=fff&style=for-the-badge)
 
-Aspera is a new, innovative digital assistant that runs completely locally, quickly, and on low-end hardware.
-It uses a custom inference and parsing system, featuring 
+## What is Aspera?
 
----------- Key Features ----------\
+- Aspera is a new digital assistant project, started in August of 2026, and is in the pre-alpha development stage as of December 2026.
+- The project is aimed at solving the issue with current "assistants", which use AI in a wasteful and sluggish way.
+- Implements a new custom system, based on the lightweight text classification engine _fastText_, offering consistent accuracy, and extremely fast inference speeds, usually around 0.5-3ms.
+- Much faster and more secure than AI, keyword, or NLU systems found on virtually every other digital assistant.
+- Coded in Android Studio Kotlin with Material Design
+- Native cross platform combat planned for mid 2027
 
--- p- = proposed, not set
+## To Do
 
-- Local and sub 10 millisecond fast (outside of STT + System delays)
-- Flexible and Customisable
-- Customisable Wake Word
-- Customisable OSD (for both on screen, and off screen)
-- Customisable Sounds
-- p Integrations with other services like Metrolist, and Google Maps
-- p Blackout -- Locks phone in state of mobile data and wifi on, with airplane mode, regardless of outside intervention, and renders phone useless without verification, for use against theives, except bootloader.
+- Implement light arg parser for complex actions (like weather, reminders, timers)
+- Implement STT pipeline
+- Implement Wake Word pipeline
+- Implement external music APIs (after arg parser is done)
+- Implement onboarding UI
+- A lot more
 
-------- Hook Index (for backend) -------\
-
-New Changes -- UNMUTE is now MUTE_OFF\
-
-MEDIA_PLAY\
-MEDIA_PAUSE\
-MEDIA_NEXT\
-MEDIA_PREVIOUS\
-MEDIA_GET (Now Playing with notification access)\
-
-VOLUME_UP (Custom amount)\
-VOLUME_DOWN (Custom amount)\
-
-MUTE_ON\
-MUTE_OFF\
-
-BATTERY_SAVER_ON\
-BATTERY_SAVER_OFF\
-BATTERY_LEVEL_STATUS_GET - ("Charging at 20%, [with battery saver (only if battery saver is on)]")\
-
--------------- Device Control -----------------\
-
-BLUETOOTH_ON\
-BLUETOOTH_OFF\
-
-WIFI_ON\
-WIFI_OFF\
-
-MOBILE_DATA_ON\
-MOBILE_DATA_OFF\
-
-AIRPLANE_ON\
-AIRPLANE_OFF\
-
-DND_ON\
-DND_OFF\
-
-BRIGHTNESS_UP (custom amount. ask how much by without or set default in settings )\
-BRIGHTNESS_DOWN (Same as before i mean above)\
-ADAPTIVE_BRIGHTNESS_ON\
-ADAPTIVE_BRIGHTNESS_OFF\
-
-OPEN_<Appname> pfx\
-SEARCH_ pfx use ai integration for a search. #most likely use gemini flash 3.5 api or pre installed models on target device if any. If not, add please implement. or add integration directly plugin through app possible downloadable\
-
-PHONE_ - may have to take different apps\
-MESSAGE_ - may have to take different apps\
-
-p MARK_ - may be able to take different apps? for sure integrate built in reminder profile\
-
-SHUTDOWN\
-REBOOT\
-BLACKOUT (as explained above)\
-
------------------- External Device Control --------------------
-- p EXTERNAL_ACTIVATE_ pfx\
-- p EXTERNAL_DEACTIVATE_ pfx\
-- p\
-- p\
-
------------------- Third Party Libraries ---------------------
-
-Thank you to all open source libraries listed below! I am not affiliated with any projects shown below, and am just utilising them.\
-
--- Fasttext (https://github.com/facebookresearch/fastText/) == Used for text classification, (vital step in intent engine).\
-
--- Crfsuite (https://github.com/chokkan/crfsuite/) == Used for argument extraction/slot filling (required for functins that need specificity, like weather, or a world clock).\
-
--- Nunito Sans (https://github.com/googlefonts/nunito/) == Used as a font... It looks pretty.\
-
--- Ubuntu Font (https://github.com/canonical/Ubuntu-Sans-fonts) == Used as another font... It looks pretty nice.\
-
-############## THIRD PARTY LICENSE FILES LOCATED IN root/LICENSES folder ###############
+## Installation
+**Release v0.1.0-prealpha:** <a href="https://github.com/Hengtime787/Aspera/releases/latest">![Android Studio Badge](https://img.shields.io/badge/Android-3DDC84?logo=androidstudio&logoColor=fff&style=for-the-badge)</a>
+<br>
+<br>
+_Coming Soon to:_ ![Arch Linux Badge](https://img.shields.io/badge/Arch%20Linux-1793D1?logo=archlinux&logoColor=fff&style=for-the-badge)
+<br>
+<br>
+_Coming Soon to:_ ![Windows](https://img.shields.io/badge/Windows-2563EB?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDMuNDQ5TDkuNzUgMi4xdjkuNDUxSDBtMTAuOTQ5LTkuNjAyTDI0IDB2MTEuNEgxMC45NDlNMCAxMi42aDkuNzV2OS40NTFMMCAyMC42OTlNMTAuOTQ5IDEyLjZIMjRWMjRsLTEyLjktMS44MDEiLz48L3N2Zz4%3D&logoColor=white)
+### More Info
+<hr>
+<a href="https://matthew.heng.org/aspera"><span style="color: #9BE1E9;">matthew.heng.org/aspera</span></a>

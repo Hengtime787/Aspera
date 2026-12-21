@@ -13,7 +13,12 @@ local.properties
 .idea/shelf/
 .idea/caches/
 *.iml
+*.tmp
+*.swp
+*.log
+*.class
 /captures/
+/app/release
 
 # Model training files and binaries in atlas-core
 # Model training files and binaries in atlas-core (including subfolders like 11-14-2026Models)
