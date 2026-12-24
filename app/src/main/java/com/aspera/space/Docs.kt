@@ -29,17 +29,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.aspera.space.ui.components.TopBar
+import kotlinx.coroutines.CoroutineScope
 
 
 /**User Interface page for Documentation*/
 @Composable
 fun Docs(innerPadding: Dp = 16.dp) {
-
     var licenseOn by remember { mutableStateOf(false) }
 
         Column(

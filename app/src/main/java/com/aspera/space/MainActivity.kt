@@ -31,15 +31,15 @@ import com.aspera.space.ui.theme.AsperaTheme
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
+// pls optimise cold start
 class MainActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         AppContext.get = applicationContext
         AppContext.currentActivity = this
         Mask.setup(applicationContext, "weather_AsperaInt.model")
             lifecycleScope.launch {
-                Park.storePref(applicationContext, PrefKeys.ONBOARDING_DONE, true)
+                Park.initDefaults(AppContext.get)
             }
         Adrenaline.setup(this)
 

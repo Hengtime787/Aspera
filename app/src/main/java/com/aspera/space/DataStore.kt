@@ -45,6 +45,26 @@ object Park {
         }
     }
 
+    fun <T> flowPref(context: Context, key: Preferences.Key<T>, defaultValue: T): Flow<T> {
+        return context.dataStore.data.map { preferences ->
+            preferences[key]?: defaultValue
+        }
+    }
+   /**Sets defaults into dataStore if they are not already there.*/
+    suspend fun initDefaults(context: Context) {
+        context.dataStore.edit { prefs ->
+            if (prefs[PrefKeys.THEME_MODE] == null) {
+                prefs[PrefKeys.THEME_MODE] = UI.ThemeMode.AUTO.name
+            }
+
+
+            if (prefs[PrefKeys.ONBOARDING_DONE] == null) {
+                prefs[PrefKeys.ONBOARDING_DONE] = false
+            }
+
+        }
+    }
+
     object Onboarding {
 //private const for eff and flp. no need tech
         // i guess this isn't exactly prefs, its just onboarding is done, or not.

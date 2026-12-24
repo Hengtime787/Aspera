@@ -516,6 +516,13 @@ object SubPageOfSettings {
 
         BackButtonEquippedTopBar("Import/Export", stateVariableChange = onBackClick)
 
+        val streamFlowThemeMode = Park.flowPref(AppContext.get,PrefKeys.THEME_MODE, "AUTO")
+
+        println(streamFlowThemeMode)
+
+        Text("$streamFlowThemeMode")
+
+
     }
 
 }
