@@ -45,13 +45,13 @@ object Park {
         }
     }
 
-    fun <T> flowPref(context: Context, key: Preferences.Key<T>, defaultValue: T): Flow<T> {
+    fun <T> flowPref(context: Context = AppContext.get, key: Preferences.Key<T>, defaultValue: T): Flow<T> {
         return context.dataStore.data.map { preferences ->
             preferences[key]?: defaultValue
         }
     }
    /**Sets defaults into dataStore if they are not already there.*/
-    suspend fun initDefaults(context: Context) {
+    suspend fun initDefaults(context: Context = AppContext.get) {
         context.dataStore.edit { prefs ->
             if (prefs[PrefKeys.THEME_MODE] == null) {
                 prefs[PrefKeys.THEME_MODE] = UI.ThemeMode.AUTO.name

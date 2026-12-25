@@ -37,7 +37,7 @@ class MainActivity : FragmentActivity() {
         super.onCreate(savedInstanceState)
         AppContext.get = applicationContext
         AppContext.currentActivity = this
-        Mask.setup(applicationContext, "weather_AsperaInt.model")
+        // dep crf suite Mask.setup(applicationContext, "weather_AsperaInt.model")
             lifecycleScope.launch {
                 Park.initDefaults(AppContext.get)
             }

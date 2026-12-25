@@ -20,12 +20,7 @@ fun StorageDropdown(
     ) {
 
 
-     //   var currentVal by Park.flowPref(context, key, "AUTO")
-       //     .collectAsState(initial = null)
+    val currentVal by Park.flowPref(context, key, "AUTO")
+        .collectAsState(initial = null)
 
-   //     println(currentVal)
-
-   //     Park.storePref(context, key, String?)
-    }
-
-   // something that's not outline so basically NOT like OutlinedButton() {}
+}
