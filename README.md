@@ -31,7 +31,7 @@
 - A lot more
 
 ## Installation
-**Release v0.1.0-prealpha:** <a href="https://github.com/Hengtime787/Aspera/releases/latest">![Android Studio Badge](https://img.shields.io/badge/Android-3DDC84?logo=androidstudio&logoColor=fff&style=for-the-badge)</a>
+**Release v0.1.0-prealpha:** <a href="https://github.com/Hengtime787/Aspera/releases/latest">![Android Clickable Badge](https://img.shields.io/badge/Android-3DDC84?logo=android&logoColor=fff&style=for-the-badge)</a>
 <br>
 <br>
 _Coming Soon to:_ ![Arch Linux Badge](https://img.shields.io/badge/Arch%20Linux-1793D1?logo=archlinux&logoColor=fff&style=for-the-badge)
